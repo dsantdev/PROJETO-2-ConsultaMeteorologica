@@ -1,65 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Consulta Meteorológica</title>
-  <link rel="stylesheet" href="styles/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Meteorológica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
+    <div id="container">
+        <header>
+            <h1>Consulta Meteorológica</h1>
+        </header>
 
-  <!-- 1. Cabeçalho com o nome da aplicação -->
-  <header class="cabecalho">
-    <h1>Consulta Meteorológica</h1>
-  </header>
+        <form id="search">
+            <i class="fa-solid fa-location-dot"></i>
+            <input
+                type="search"
+                name="city_name"
+                id="city_name"
+                placeholder="Buscar cidade"
+                required>
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
 
-  <main class="container">
+        <p id="message" hidden></p>
 
-    <!-- 2. Formulário de pesquisa de cidades -->
-    <section class="busca" aria-labelledby="titulo-busca">
-      <h2 id="titulo-busca">Pesquisar cidade</h2>
-      <form id="form-busca">
-        <label for="campo-cidade">Nome da cidade</label>
-        <input type="text" id="campo-cidade" name="cidade" placeholder="Ex.: Porto Alegre" autocomplete="off">
-        <button type="submit">Pesquisar</button>
-      </form>
-    </section>
+        <ul id="results"></ul>
 
-    <!-- 3. Área de mensagens: carregamento, sucesso e erro -->
-    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+        <div id="weather">
+            <p id="empty_weather">Nenhuma cidade selecionada.</p>
+            <h2 id="title"></h2>
+            <div id="current"></div>
+            <button type="button" id="fav_button" hidden>
+                <i class="fa-regular fa-star"></i> Adicionar aos favoritos
+            </button>
+        </div>
 
-    <!-- 4. Resultados da pesquisa de localidades -->
-    <section class="resultados" aria-labelledby="titulo-resultados">
-      <h2 id="titulo-resultados">Localidades encontradas</h2>
-      <ul id="lista-resultados" class="lista"></ul>
-    </section>
+        <div id="forecast"></div>
 
-    <!-- 5. Painel das condições atuais -->
-    <section class="clima-atual" aria-labelledby="titulo-atual">
-      <h2 id="titulo-atual">Condições atuais</h2>
-      <div id="painel-atual">
-        <p class="vazio">Nenhuma cidade selecionada.</p>
-      </div>
-    </section>
+        <section id="favorites">
+            <h2>Cidades favoritas</h2>
+            <ul id="favorites_list"></ul>
+        </section>
 
-    <!-- 6. Previsão dos próximos dias -->
-    <section class="previsao" aria-labelledby="titulo-previsao">
-      <h2 id="titulo-previsao">Próximos dias</h2>
-      <div id="lista-previsao" class="cartoes"></div>
-    </section>
+    </div>
 
-    <!-- 7. Cidades favoritas -->
-    <section class="favoritas" aria-labelledby="titulo-favoritas">
-      <h2 id="titulo-favoritas">Cidades favoritas</h2>
-      <ul id="lista-favoritas" class="lista"></ul>
-    </section>
-
-  </main>
-
-  <footer class="rodape">
-    <p>Dados meteorológicos por <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
-  </footer>
-
-  <script src="javascript/script.js"></script>
+    <script src="javascript/script.js"></script>
 </body>
 </html>
