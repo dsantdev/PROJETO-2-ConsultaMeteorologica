@@ -1,4 +1,4 @@
-Consulta Meteorológica
+#Consulta Meteorológica
 
 Site para pesquisar uma cidade e ver o clima atual e a previsão dos próximos 5 dias. Os dados vêm da API pública Open-Meteo. Projeto prático do curso de Desenvolvimento Front-end.
 
