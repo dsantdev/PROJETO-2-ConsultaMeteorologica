@@ -67,7 +67,7 @@ function show(value, unit) {
     return value + " " + unit;
 }
 
-// ===== Buscar cidades (1ª requisição) =====
+// ===== Buscar cidades =====
 async function searchCities(name) {
     const url = geoUrl + "?name=" + encodeURIComponent(name) + "&count=5&language=pt&format=json";
 
@@ -103,7 +103,7 @@ function showResults(cities) {
     });
 }
 
-// ===== Buscar o clima (2ª requisição) =====
+// ===== Buscar o clima =====
 async function getWeather(city) {
     const url = weatherUrl
         + "?latitude=" + city.latitude
