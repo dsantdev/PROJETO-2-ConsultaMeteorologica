@@ -26,8 +26,8 @@ Tecnologias:
 Estrutura do projeto:
 consulta-meteorologica/
 - index.html
--  style.css
--  script.js
+- style.css
+- script.js
 
 Como executar:
 Baixe ou clone esse repositório.
